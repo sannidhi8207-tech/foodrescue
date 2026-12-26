@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rich-mahogany: #250902;
+  --rich-mahogany-2: #38040e;
+  --black-cherry: #640d14;
+  --dark-wine: #800e13;
+  --brown-red: #ad2831;
+
+  --background: #faf6f4;
+  --surface: #ffffff;
+  --text-primary: #250902;
+  --text-secondary: #786765;
+  --border: #eadbd8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+/* Reusable styling patterns (so every page looks consistent) */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brick px-5 py-3 text-sm font-semibold text-white shadow-card transition duration-200 hover:-translate-y-0.5 hover:bg-wine hover:shadow-lift disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:border-brick hover:text-brick;
+  }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition duration-200 hover:bg-white/20;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 outline-none transition focus:border-brick focus:ring-2 focus:ring-brick/20;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .section-title {
+    @apply text-3xl font-bold text-ink sm:text-4xl;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-[1920px] px-4 sm:px-8 lg:px-12 2xl:px-16;
+  }
+}
+
+/* Small custom animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.animate-fade-up { animation: fade-up 0.6s ease both; }
+.animate-slide-in { animation: slide-in 0.3s ease both; }
